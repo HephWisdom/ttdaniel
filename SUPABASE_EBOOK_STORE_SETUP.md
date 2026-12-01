@@ -2,6 +2,65 @@
 
 This store uses Stripe Embedded Checkout, Supabase Edge Functions, private Supabase Storage, and Resend.
 
+## Current regional pricing
+
+All three new titles (Last New Things, Liminality, and Wounded Shepherds) are
+USD 11.40 each through Stripe. The planned direct African price is GHS 17.40,
+but direct Paystack checkout for these titles is deferred. For the current launch,
+African visitors buy those three titles through Amazon; the site says “See Amazon
+price” because Amazon controls the amount and available editions. No disabled
+“Coming soon” purchase controls appear beside that Amazon option. Every other title displays
+GHS 16.99 in the African catalogue; their USD prices are unchanged. The current
+USD checkout prices are defined in
+`supabase/migrations/20261201000300_shared_new_ebook_prices.sql`.
+
+Ghana checkout prices for the seven older titles are owned by their existing
+external Paystack products. Confirm each existing product charges GHS 16.99 in
+Paystack. Changing the website labels does not change Paystack's checkout prices.
+Paystack PDF uploads are unavailable for the new titles. A future payment-only
+Paystack integration can deliver the existing private Supabase PDFs after verified
+payment; that integration and its secret-key setup are deferred for this launch.
+
+The three new titles link to their corresponding Amazon listings from both the
+book card and its detail dialog. Amazon controls its own retail prices.
+
+## December 2026 update
+
+Last New Things: God's End-Time Weapons uses the catalogue ID
+`last-new-things-gods-end-time-weapons` and private PDF
+`last-new-things-gods-end-time-weapons.pdf`. Its cover, full description, and “New”
+badge are in the website catalogue. Its confirmed prices are USD 11.40 for the
+rest of the world and GHS 17.40 for Africa. Its USD catalogue row is defined in
+`supabase/migrations/20261201000200_last_new_things_ebook.sql`. The launch purchase
+route for African visitors is its Amazon listing.
+
+The revised Liminality download is
+`liminality-navigating-limits-and-potentials-20261201.pdf`. The listing keeps the
+same product ID, USD 11.40 price, GHS 17.40 price, cover, and description. Apply
+`supabase/migrations/20261201000100_liminality_revised_pdf.sql` only after uploading
+and verifying that revised PDF. Keep the previous stored file so existing signed
+links can finish their validity period.
+
+## November 2026 releases
+
+| Book | Rest of the world (Stripe) | Africa (Paystack) | Private PDF path |
+| --- | --- | --- | --- |
+| Liminality: Navigating Limits And Potentials | USD 11.40 | GHS 17.40 | `liminality-navigating-limits-and-potentials.pdf` |
+| Wounded Shepherds, Hungry Sheep, And The Wolves Party | USD 11.40 | GHS 17.40 | `wounded-shepherds-hungry-sheep-and-the-wolves-party.pdf` |
+
+The catalogue records are defined in
+`supabase/migrations/20261130000100_new_ebook_releases.sql`. Upload and verify the
+two PDFs in the private `ebooks` bucket before applying that migration. The two
+supplied Wounded Shepherds PDFs are identical; use one file and one product.
+
+Africa continues to use Paystack, and the rest of the world uses the existing
+Stripe cart and secure email delivery. Create one Paystack digital product for
+each title at the GHS price above, attach its matching PDF for delivery, and paste
+the returned purchase URL into that book's `paystackLink` in `src/data/books.js`.
+For the new releases, use the Amazon launch route described above until direct
+Paystack checkout is implemented. Never put the paid PDFs in `public/`
+or `src/assets/`; those directories are published with the website.
+
 ## 1. Apply the migration
 
 Run the Supabase migration in `supabase/migrations/20260414_ebook_store.sql`.

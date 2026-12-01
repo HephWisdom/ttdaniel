@@ -111,7 +111,8 @@ function BookArrow({ direction = "right" }) {
 }
 
 function displayBookTitle(title) {
-  return formatTitle(title).toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+  return formatTitle(title).toLowerCase().replace(/(^|[\s:-])([a-z])/g,
+    (_, separator, letter) => separator + letter.toUpperCase());
 }
 
 function CloseIcon({ className = "" }) {
@@ -134,6 +135,7 @@ export default function Books() {
     ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
   const checkoutContainerRef = useRef(null);
   const embeddedCheckoutRef = useRef(null);
+  const checkoutAttemptRef = useRef(0);
   const booksTrackRef = useRef(null);
   const bookDetailsRef = useRef(null);
   const [booksRegion, setBooksRegion] = useState(() => {
@@ -188,11 +190,13 @@ export default function Books() {
     const description =
       activeBook.details ||
       `${activeBook.blurb} This book offers deeper biblical and practical guidance for personal transformation, growth, and daily Christian living.`;
+    const amazonOnly = isAfricaUser && !activeBook.paystackLink && Boolean(activeBook.amazon);
 
     return {
       book: activeBook,
       description,
-      priceTag: getDisplayPrice(activeBook, isAfricaUser),
+      priceTag: amazonOnly ? "See Amazon price" : getDisplayPrice(activeBook, isAfricaUser),
+      amazonOnly,
       ebookAvailable: isAfricaUser
         ? Boolean(activeBook.paystackLink)
         : isDirectEbookAvailable(activeBook),
@@ -208,6 +212,7 @@ export default function Books() {
   }, []);
 
   const closeCart = useCallback(() => {
+    checkoutAttemptRef.current += 1;
     destroyEmbeddedCheckout();
     setIsCartOpen(false);
     setCheckoutStep("cart");
@@ -278,6 +283,7 @@ export default function Books() {
 
   useEffect(() => {
     return () => {
+      checkoutAttemptRef.current += 1;
       destroyEmbeddedCheckout();
     };
   }, [destroyEmbeddedCheckout]);
@@ -415,17 +421,24 @@ export default function Books() {
   }, [cartBookIds, showCartToast]);
 
   const removeFromCart = useCallback((bookId) => {
+    checkoutAttemptRef.current += 1;
+    destroyEmbeddedCheckout();
+    setIsPreparingCheckout(false);
+    setCheckoutStep("cart");
     setCartBookIds((currentIds) => currentIds.filter((id) => id !== bookId));
     setCartError("");
-  }, []);
+    setCartNotice("");
+  }, [destroyEmbeddedCheckout]);
 
   const handleCheckoutComplete = useCallback(
-    async (sessionId) => {
+    async (sessionId, attemptId) => {
+      if (attemptId !== checkoutAttemptRef.current) return;
       destroyEmbeddedCheckout();
       setCartError("");
 
       try {
         const status = await fetchEbookSessionStatus(sessionId);
+        if (attemptId !== checkoutAttemptRef.current) return;
         setSessionStatus(status);
         setCheckoutStep("success");
 
@@ -440,6 +453,7 @@ export default function Books() {
           setCartNotice(status.message || "Payment received. Delivery email is being prepared.");
         }
       } catch {
+        if (attemptId !== checkoutAttemptRef.current) return;
         setCheckoutStep("success");
         setCartError(
           "Payment completed, but delivery could not be confirmed. Please contact support with your order email."
@@ -471,11 +485,13 @@ export default function Books() {
       return;
     }
 
+    const attemptId = ++checkoutAttemptRef.current;
     setIsPreparingCheckout(true);
     destroyEmbeddedCheckout();
 
     try {
       const stripe = await getStripeClient();
+      if (attemptId !== checkoutAttemptRef.current) return;
       if (!stripe) {
         throw new Error("Secure checkout failed to load.");
       }
@@ -485,35 +501,39 @@ export default function Books() {
         customerEmail: normalizedEmail,
         pagePath: buildCurrentPagePath(location),
       });
+      if (attemptId !== checkoutAttemptRef.current) return;
 
       setBuyerEmail(normalizedEmail);
       setCheckoutSessionId(session.sessionId);
       setSessionStatus(null);
 
-      embeddedCheckoutRef.current = await stripe.initEmbeddedCheckout({
+      const checkout = await stripe.initEmbeddedCheckout({
         fetchClientSecret: () => Promise.resolve(session.clientSecret),
         onComplete: () => {
-          handleCheckoutComplete(session.sessionId);
+          handleCheckoutComplete(session.sessionId, attemptId);
         },
       });
+      if (attemptId !== checkoutAttemptRef.current) {
+        checkout.destroy();
+        return;
+      }
+      embeddedCheckoutRef.current = checkout;
 
       setCheckoutStep("checkout");
     } catch (error) {
+      if (attemptId !== checkoutAttemptRef.current) return;
       destroyEmbeddedCheckout();
       setCheckoutStep("cart");
       setCartError(
         error instanceof Error ? error.message : "Unable to open the secure checkout."
       );
     } finally {
-      setIsPreparingCheckout(false);
+      if (attemptId === checkoutAttemptRef.current) setIsPreparingCheckout(false);
     }
   };
 
   const keepShopping = () => {
-    destroyEmbeddedCheckout();
-    setCheckoutStep("cart");
-    setIsCartOpen(false);
-    setCartError("");
+    closeCart();
   };
 
   const scrollBooks = (direction) => {
@@ -537,16 +557,17 @@ export default function Books() {
     });
   };
 
-  const renderBookCard = (book, index) => {
+  const renderBookCard = (book) => {
     const inCart = isDirectEbookAvailable(book) && cartBookIds.includes(book.id);
     const available = isAfricaUser ? Boolean(book.paystackLink) : isDirectEbookAvailable(book);
+    const amazonOnly = isAfricaUser && !available && Boolean(book.amazon);
     const title = displayBookTitle(book.title);
 
     return (
       <article key={book.id} className="book-card">
         <button type="button" className="book-cover" onClick={() => { setShowReviewForm(false); setActiveBook(book); }}
           aria-label={`Read about ${title}`}>
-          {index === 0 && <span className="book-release">New release</span>}
+          {book.newRelease && <span className="book-release">New</span>}
           <img src={book.image} alt={title} loading="lazy" decoding="async"
             onError={(event) => {
               if (!event.currentTarget.src.endsWith(booksFallbackImage)) {
@@ -561,9 +582,9 @@ export default function Books() {
           <p className="book-description">{book.blurb || "A practical guide for your personal library."}</p>
           <button type="button" className="book-details-link" onClick={() => { setShowReviewForm(false); setActiveBook(book); }}
             aria-label={`Read more about ${title}`}>Read more <BookArrow /></button>
-          <div className="book-purchase">
-            <p className="book-price"><span>E-book</span>{getDisplayPrice(book, isAfricaUser)}</p>
-            {isAfricaUser && available ? (
+          <div className={`book-purchase${amazonOnly ? " book-purchase-amazon-only" : ""}`}>
+            <p className="book-price"><span>{amazonOnly ? "Amazon edition" : "E-book"}</span>{amazonOnly ? "See Amazon price" : getDisplayPrice(book, isAfricaUser)}</p>
+            {!amazonOnly && (isAfricaUser && available ? (
               <a href={book.paystackLink} target="_blank" rel="noopener noreferrer"
                 className="books-button books-button-primary" aria-label={`Buy ${title} e-book`}>Get e-book <BookArrow /></a>
             ) : (
@@ -573,11 +594,11 @@ export default function Books() {
                 {available ? (inCart ? "View cart" : "Get e-book") : "Coming soon"}
                 {available && <CartIcon className="h-[18px] w-[18px]" />}
               </button>
-            )}
+            ))}
             {book.amazon ? (
-              <a className="book-amazon" href={book.amazon} target="_blank" rel="noopener noreferrer"
-                aria-label={`Shop ${title} on Amazon`}>Also on Amazon <span aria-hidden="true">↗</span></a>
-            ) : <span className="book-direct-note">Available here</span>}
+              <a className="books-button books-button-amazon book-amazon" href={book.amazon} target="_blank" rel="noopener noreferrer"
+                aria-label={`Buy ${title} on Amazon`}>Buy on Amazon</a>
+            ) : <span className="book-direct-note">{available ? "Available here" : "E-book coming soon"}</span>}
           </div>
         </div>
       </article>
@@ -680,18 +701,20 @@ export default function Books() {
               <div>
                 <p className="book-author">By TT Daniel</p>
                 <h3 id="book-details-title">{displayBookTitle(modalDetails.book.title)}</h3>
+                {modalDetails.book.subtitle && <p className="book-dialog-subtitle">{modalDetails.book.subtitle}</p>}
                 <p className="book-dialog-description">{modalDetails.description}</p>
               </div>
               <BookRatingPreview key={modalDetails.book.id} />
             </div>
             <div className="book-dialog-purchase">
-              <p className="book-price"><span>E-book</span>{modalDetails.priceTag}</p>
+              <p className="book-price"><span>{modalDetails.amazonOnly ? "Amazon edition" : "E-book"}</span>{modalDetails.priceTag}</p>
               <div className="book-dialog-actions">
                 {modalDetails.book.amazon && (
                   <a href={modalDetails.book.amazon} target="_blank" rel="noopener noreferrer"
-                    className="books-button books-button-secondary">Amazon <span aria-hidden="true">↗</span></a>
+                    className="books-button books-button-amazon"
+                    aria-label={`Buy ${displayBookTitle(modalDetails.book.title)} on Amazon`}>Buy on Amazon</a>
                 )}
-                {isAfricaUser && modalDetails.ebookAvailable ? (
+                {!modalDetails.amazonOnly && (isAfricaUser && modalDetails.ebookAvailable ? (
                   <a href={modalDetails.book.paystackLink} target="_blank" rel="noopener noreferrer"
                     className="books-button books-button-primary">Get e-book <BookArrow /></a>
                 ) : (
@@ -699,7 +722,7 @@ export default function Books() {
                     onClick={() => addToCart(modalDetails.book)} disabled={!modalDetails.ebookAvailable}>
                     {!modalDetails.ebookAvailable ? "Coming soon" : modalDetails.inCart ? "View cart" : "Get e-book"}
                   </button>
-                )}
+                ))}
               </div>
             </div>
           </div>

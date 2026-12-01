@@ -5,14 +5,75 @@ import introToFaithEnergy from "../assets/books/introduction_to_faith_energy.jpe
 import courtshipCompanion from "../assets/books/courtship_companionship.jpeg";
 import newLivesInChrist from "../assets/books/40_lives.jpeg";
 import sinfulSweets from "../assets/books/sweetful_sin.jpeg";
+import liminality from "../assets/books/liminality.jpeg";
+import woundedShepherds from "../assets/books/wounded-shepherds.jpeg";
+import lastNewThings from "../assets/books/last-new-things.jpeg";
 
 export const books = [
+  {
+    id: "last-new-things-gods-end-time-weapons",
+    title: "Last New Things: God's End-Time Weapons",
+    subtitle: "A Series of Prophetic Sensitization of the End-Time Missions of God",
+    price: "$11.40",
+    usdPrice: "$11.40",
+    ghsPrice: "GHS 17.40",
+    ebookCurrency: "usd",
+    ebookPriceCents: 1140,
+    ebookAvailable: true,
+    paystackLink: null,
+    amazon: "https://www.amazon.com/dp/B0HTD7R5NP",
+    newRelease: true,
+    image: lastNewThings,
+    blurb:
+      "A clear, pastoral guide to discerning the season, living ready, and taking up the spiritual weapons of God's end-time missions.",
+    details:
+      "Look at the world around you — and then look at your Bible. The two are speaking the same language, in different dialects.\n\nLast New Things: God's End-Time Weapons is a clear, pastoral guide to the season we are living in. Across twelve chapters, TT Daniel sets the signs Jesus foretold beside the headlines of our own generation: the regathering of Israel, wars and rumours of wars, earthquakes, famines and pestilences, the explosion of knowledge and travel, the gospel running to every nation, moral corruption, deception and false prophets, signs in the heavens, global systems that can count and control, and the rising persecution of believers. One sign alone can be explained away. When they stand together in a single generation, the Church must ask the question this book asks: are we watching the season Jesus described right before our eyes?\n\nThis book sets no date for the return of Christ — “But of that day and hour no one knows” (Matthew 24:36) — and it names no dates at all. What it gives you is wise discernment: how to tell the season from the calendar, and what to do with what you see.\n\nAnd this is not a book that leaves you watching from the sidelines. The end-time missions of God are carried out by a Church that is armed — not with carnal weapons, but with the Word of God rightly divided, prayer that watches, the blood of the Lamb, holiness that cannot be bought, unity, praise, and a witness that refuses to bow. Each chapter places one of those weapons in your hand – in a unique way.\n\nEvery chapter ends with reflection questions and a prayer, and the book closes with a Seven-Day Study and Journal to help you live ready — oil in your vessel, light on your stand.\n\nScripture quotations are from the New King James Version.\n\nGet your copy today — and finish it with your head lifted, your lamp lit, and your hands at work.",
+  },
+  {
+    id: "liminality-navigating-limits-and-potentials",
+    title: "Liminality: Navigating Limits And Potentials",
+    price: "$11.40",
+    usdPrice: "$11.40",
+    ghsPrice: "GHS 17.40",
+    subtitle:
+      "How to live, learn, pray and grow in the in-between seasons of life — when the old chapter has closed and the new one has not yet opened.",
+    ebookCurrency: "usd",
+    ebookPriceCents: 1140,
+    ebookAvailable: true,
+    paystackLink: null,
+    amazon: "https://a.co/d/0gjqOgzs",
+    newRelease: true,
+    image: liminality,
+    blurb:
+      "How to live, learn, pray and grow in the in-between seasons of life — when the old chapter has closed and the new one has not yet opened.",
+    details:
+      "Every one of us will stand in a doorway — between what was and what will be — and wonder whether the waiting means we have lost our way.\n\nLiminality: Navigating Limits And Potentials is a companion for that in-between season. When the old chapter has closed and the new one has not yet formed — a career ended, a relationship changed, a calling unclear, a move, a loss, a long unanswered prayer — this book shows you how to live, learn, pray and grow right where you are, instead of merely enduring the wait.\n\nAcross ten chapters, TT Daniel walks you through the threshold step by step: naming the in-between honestly, hearing what your limits are really telling you, receiving the gift of not knowing, letting go of the old map, waiting without wasting, taking small steps in small rooms, finding the people who belong with you in the doorway, praying honestly through faith and uncertainty, rebuilding rhythm for body and mind — and finally crossing over, carrying only what the new season needs.\n\nEach chapter ends with a named practice you can do this week, reflection questions, and a prayer. The book also includes a 30-Day Liminality Journal, a Crossing Inventory workbook, a Small Group Discussion Guide, and the Threshold Toolkit — a decision worksheet, conversation scripts, a weekly review, and guidance on when to seek help quickly.\n\nGet your copy today — and learn not just to survive the doorway, but to cross it well.",
+  },
+  {
+    id: "wounded-shepherds-hungry-sheep-and-the-wolves-party",
+    title: "Wounded Shepherds, Hungry Sheep, And The Wolves Party",
+    price: "$11.40",
+    usdPrice: "$11.40",
+    ghsPrice: "GHS 17.40",
+    subtitle: "A Pastoral Care & Self-Care",
+    ebookCurrency: "usd",
+    ebookPriceCents: 1140,
+    ebookAvailable: true,
+    paystackLink: null,
+    amazon: "https://a.co/d/0dJWLoBQ",
+    newRelease: true,
+    image: woundedShepherds,
+    blurb:
+      "A Pastoral Care & Self-Care guide for pastors, church leaders, caregivers — and those who love them — on the journey from wounded to whole.",
+    details:
+      "Every shepherd has preached with a breaking heart and smiled in the foyer with tears still wet.\n\nYou feed everyone else — and go home starving. You bury, counsel, marry, visit, and pray, and no one asks who tends the shepherd. Meanwhile the sheep grow thin on shallow preaching, and the wolves? They are feasting right inside the fold, raising their glasses while the flock goes hungry.\n\nThis book names what most pastors suffer in silence. In ten honest chapters, grounded in Scripture, TT Daniel walks with the wounded shepherd through the wound no one sees, the Sabbath skipped, the boundaries crossed, and the table left empty — then shows the way back: confession, counsel, community, rest, and the Chief Shepherd who heals shepherds.\n\nEach chapter closes with reflection questions and a prayer you can pray today. And the book does not stop at reading: it gives you a 30-day self-care journal, a small-group discussion guide, and a pastoral care toolkit, so the healing continues long after the last page.\n\nIf you are a pastor, a church leader, a caregiver — or someone who loves one — this book is for you. It will not ask you to perform a strength you do not have. It will show you how to come home to the Shepherd who tends you, so you can feed His flock from a full table.\n\nGet your copy today — and begin the journey from wounded to whole.",
+  },
   {
     id: "access-portals-for-supernatural-breakthroughs",
     title: "ACCESS PORTALS FOR SUPERNATURAL BREAKTHROUGHS",
     price: "$12.00",
     usdPrice: "$12.00",
-    ghsPrice: "GHS 25.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 1200,
     ebookAvailable: true,
@@ -31,7 +92,7 @@ export const books = [
     title: "BEFORE PRAYER",
     price: "$12.00",
     usdPrice: "$12.00",
-    ghsPrice: "GHS 30.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 1200,
     ebookAvailable: true,
@@ -51,7 +112,7 @@ export const books = [
     title: "CHRISTIAN HOME CULTURE",
     price: "$10.00",
     usdPrice: "$10.00",
-    ghsPrice: "GHS 30.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 1000,
     ebookAvailable: true,
@@ -71,7 +132,7 @@ export const books = [
     title: "INTRODUCTION TO FAITH ENERGY",
     price: "$7.00",
     usdPrice: "$7.00",
-    ghsPrice: "GHS 18.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 700,
     ebookAvailable: true,
@@ -91,7 +152,7 @@ export const books = [
     title: "Courtship Companion",
     price: "$15.00",
     usdPrice: "$15.00",
-    ghsPrice: "GHS 25.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 1500,
     ebookAvailable: true,
@@ -110,7 +171,7 @@ export const books = [
     title: "THE 40 NEW LIVES IN CHRIST",
     price: "$2.99",
     usdPrice: "$2.99",
-    ghsPrice: "GHS 5.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 299,
     ebookAvailable: true,
@@ -130,7 +191,7 @@ export const books = [
     title: "Sinful Sweets",
     price: "$6.99",
     usdPrice: "$6.99",
-    ghsPrice: "GHS 20.00",
+    ghsPrice: "GHS 16.99",
     ebookCurrency: "usd",
     ebookPriceCents: 699,
     ebookAvailable: true,
