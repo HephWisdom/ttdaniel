@@ -80,6 +80,12 @@ export default function Footer() {
 
           {/* SMALL PRINT */}
           <div className="mt-10 space-y-1 text-[18px] uppercase tracking-wide text-white/60">
+            <img
+              src={`${import.meta.env.BASE_URL}tt-daniel-logo.jpg`}
+              alt="Apostle (Dr.) TT Daniel, The Revivalist"
+              loading="lazy"
+              className="mx-auto mb-5 size-48 rounded-2xl"
+            />
             <p className="text-white normal-case">
               TT DANIEL - <em className="italic font-serif">The Revivalist</em>
             </p>

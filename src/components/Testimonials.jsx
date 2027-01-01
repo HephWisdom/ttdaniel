@@ -16,8 +16,24 @@ import posterFour from "../assets/testimonials/4.jpg";
 import posterFive from "../assets/testimonials/5.jpg";
 import posterSix from "../assets/testimonials/6.jpg";
 import posterNew from "../assets/testimonials/newtestimonials.jpg";
+import decemberTestimonyOne from "../assets/testimonials/book-testimony-december-1.mp4";
+import decemberPosterOne from "../assets/testimonials/book-testimony-december-1.jpg";
+import decemberTestimonyTwo from "../assets/testimonials/book-testimony-december-2.mp4";
+import decemberPosterTwo from "../assets/testimonials/book-testimony-december-2.jpg";
 
 const BOOK_VIDEO_TESTIMONIALS = [
+  {
+    id: "book-testimony-december-1",
+    video: decemberTestimonyOne,
+    poster: decemberPosterOne,
+    title: "Three New Books",
+  },
+  {
+    id: "book-testimony-december-2",
+    video: decemberTestimonyTwo,
+    poster: decemberPosterTwo,
+    title: "A Reader on Liminality",
+  },
   {
     id: "book-testimony-new",
     video: newBookTestimony,

@@ -28,6 +28,7 @@ function InstagramIcon({ className = "" }) {
 
 const nav = [
   { href: "#books", label: "Books" },
+  { href: "#news", label: "News" },
   { href: "#events", label: "Events" },
   { href: "#counselling", label: "Counselling" },
   { href: "#spirituality", label: "Spirituality" },
@@ -147,14 +148,21 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-black backdrop-blur-xl">
-      <Container>
-        <div className="relative flex h-16 items-center justify-between lg:h-[74px]">
+      <Container className="xl:max-w-[1248px]">
+        <div className="relative flex h-[76px] items-center justify-between lg:h-[88px]">
           {/* Brand → scroll to top */}
           <Link
             to={buildTo("#top")}
-            className="text-sm font-bold tracking-[0.3em] uppercase text-[#f7e5bf] lg:text-[13px]"
+            className="flex shrink-0 items-center gap-3 text-[#f7e5bf]"
           >
-            TT Daniel
+            <img
+              src={`${import.meta.env.BASE_URL}tt-daniel-logo.jpg`}
+              alt=""
+              className="size-[60px] rounded-lg object-contain lg:size-[72px]"
+            />
+            <span className="lg:sr-only xl:not-sr-only">
+              <span className="block font-serif text-xl tracking-[0.08em] uppercase">TT Daniel</span>
+            </span>
           </Link>
 
           {/* Mobile-only Menu button ( + / X ) */}
@@ -211,7 +219,7 @@ export default function Header() {
                 key={item.href}
                 item={item}
                 buildTo={buildTo}
-                className="whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10 hover:text-white xl:px-3 xl:text-xs xl:tracking-[0.16em]"
+                className="whitespace-nowrap rounded-full px-1.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10 hover:text-white xl:px-2.5"
               />
             ))}
           </nav>
@@ -232,7 +240,7 @@ export default function Header() {
             />
             <div
               id="mobile-navigation-menu"
-              className="fixed inset-x-3 top-[4.5rem] z-50 rounded-3xl border border-[#d3b57f]/25 bg-[linear-gradient(180deg,rgba(16,14,12,0.98)_0%,rgba(8,8,8,0.98)_100%)] p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.9)] sm:inset-x-4 sm:top-20 sm:p-4"
+              className="fixed inset-x-3 top-[4.5rem] z-50 max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[#d3b57f]/25 bg-[linear-gradient(180deg,rgba(16,14,12,0.98)_0%,rgba(8,8,8,0.98)_100%)] p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.9)] sm:inset-x-4 sm:top-20 sm:max-h-[calc(100dvh-6rem)] sm:p-4"
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
+import NewYearWelcome from "./components/NewYearWelcome";
 import CookieConsent from "./components/CookieConsent";
 import SiteAnalyticsTracker from "./components/SiteAnalyticsTracker";
 import ScrollToTop from "./components/ScrollToTop";
@@ -8,6 +9,7 @@ import Hero from "./components/Hero";
 import Interlude from "./components/Interlude";
 import Books from "./components/Books";
 import { BookTestimonials } from "./components/Testimonials";
+import News from "./components/News";
 import Events from "./components/Events";
 import Counselling from "./components/Counselling";
 import BibleStudies from "./components/BibleStudies";
@@ -31,6 +33,7 @@ function Home() {
       <Interlude />
       <Books />
       <BookTestimonials />
+      <News />
       <Events />
       <BibleStudies />
       <Counselling />
@@ -80,6 +83,7 @@ export default function App() {
       </Suspense>
       {!hideFooter && <Footer />}
       {!isAdminBlog && <CookieConsent />}
+      {!isAdminBlog && <NewYearWelcome />}
     </div>
   );
 }
